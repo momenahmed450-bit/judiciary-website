@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Judiciary — Counsel of Distinction</title>
+<meta name="description" content="Judiciary is a law firm of distinction. Protecting your rights with uncompromised excellence since 1984.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: { 950: '#0B192C', 900: '#0F172A', 800: '#1a2942', 700: '#243551' },
+        gold: { 600: '#B8941F', 500: '#D4AF37', 400: '#C5A880', 300: '#E0C887' },
+        cream: { 50: '#FBF8F1', 100: '#F5F1E8', 200: '#EBE5D4' },
+        ink: { 900: '#0B192C', 700: '#3D4A5C', 600: '#5A6B7E' },
+      },
+      fontFamily: {
+        serif: ['Cormorant Garamond', 'serif'],
+        sans: ['Inter', 'sans-serif'],
+        arabic: ['Noto Sans Arabic', 'sans-serif'],
+      },
+    }
+  }
+}
+</script>
+
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body { font-family: 'Noto Sans Arabic', 'Inter', sans-serif; background: #F5F1E8; color: #0B192C; -webkit-font-smoothing: antialiased; }
+
+  .booking-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(245, 241, 232, 0.2);
+    padding: 0.625rem 0;
+    color: #F5F1E8;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s;
+  }
+  .booking-input:focus { outline: none; border-bottom-color: #D4AF37; }
+  .booking-input::placeholder { color: rgba(245, 241, 232, 0.4); }
+  select.booking-input option { background: #0B192C; color: #F5F1E8; }
+
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: #0B192C; }
+  ::-webkit-scrollbar-thumb { background: #D4AF37; }
+  ::-webkit-scrollbar-thumb:hover { background: #E0C887; }
+  ::selection { background: #D4AF37; color: #0B192C; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const T = {
+  en: {
+    dir: 'ltr',
+    nav: { about: 'About Us', services: 'Practice Areas', caseStudies: 'Case Studies', team: 'Our Attorneys', reviews: 'Reviews', contact: 'Contact' },
+    cta: { bookConsultation: 'Book Consultation', bookFree: 'Book Free Consultation', viewSuccess: 'View Success Rate' },
+    hero: {
+      eyebrow: 'Counsel of Distinction — Est. 1984',
+      title1: 'Protecting Your Rights with',
+      title2: 'Uncompromised Excellence.',
+      sub: 'Leading legal experts dedicated to delivering justice, corporate counsel, and personalized legal support across every practice area.',
+      stats: [
+        { value: '40+', label: 'Years of Practice' },
+        { value: '$2.4B', label: 'Recovered for Clients' },
+        { value: '98%', label: 'Case Success Rate' },
+      ],
+    },
+    about: {
+      eyebrow: 'About the Firm',
+      title: 'A legacy of principled advocacy across four decades.',
+      body1: 'Judiciary was founded in 1984 on a single conviction — that the law, practiced with rigor and integrity, remains the steadiest instrument of justice.',
+      body2: 'Our attorneys have argued before federal circuits and supreme courts. We accept a select number of matters each year to provide dedicated excellence.',
+    },
+    practice: {
+      eyebrow: 'Practice Areas',
+      title: 'Where We Concentrate Our Work',
+      items: [
+        { title: 'Corporate Law', desc: 'Mergers, acquisitions, governance, and structuring for enterprises across regulated industries.' },
+        { title: 'Civil Litigation', desc: 'Commercial disputes, breach of contract, and complex multi-party proceedings.' },
+        { title: 'Family Law', desc: 'Discreet counsel on divorce, custody, and estate planning for high-net-worth families.' },
+        { title: 'Real Estate', desc: 'Acquisition, zoning, leasing, and litigation across commercial and residential portfolios.' },
+        { title: 'Intellectual Property', desc: 'Patent prosecution, trademark portfolios, and defense of infringement claims.' },
+        { title: 'Criminal Defense', desc: 'White-collar matters, internal investigations, and federal grand jury proceedings.' },
+      ],
+    },
+    cases: {
+      eyebrow: 'Selected Case Studies',
+      title: 'A Matter of Record',
+      outcomeLabel: 'Outcome',
+      items: [
+        { cat: 'Antitrust · Corporate Merger', title: 'Cross-Border Merger Clearance', summary: 'Secured unconditional clearance for a $5.2B technology transaction after a 14-month investigation.', outcome: '$5.2B Merger Cleared', year: '2023' },
+        { cat: 'Patent Litigation · IP', title: 'Defense of Core Patent Estate', summary: 'Defended a biotechnology innovator preserving the principal patent estate against multi-defendant actions.', outcome: 'Patent Upheld', year: '2022' },
+        { cat: 'Real Estate · Commercial Dispute', title: 'High-Stakes Manhattan Tower Litigation', summary: 'Acted for a private trust in a 38-floor commercial tower dispute, recovering $48M in damages.', outcome: '$48M Secured', year: '2023' },
+      ],
+    },
+    team: {
+      eyebrow: 'Our Attorneys',
+      title: 'Counsel with Supreme Credentials',
+      members: [
+        { name: 'Alexander R. Whitmore', title: 'Managing Partner · Corporate Attorney', bio: 'Harvard Law, J.D. 1996. 28 years of practice. Recognized in Chambers USA for corporate M&A.', img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&h=750&fit=crop&q=85' },
+        { name: 'Sophia Chen', title: 'Partner · Intellectual Property', bio: 'Stanford Law, J.D. 2005. Registered patent attorney with over 19 years of litigation experience.', img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=750&fit=crop&q=85' },
+        { name: 'Marcus T. Bellamy', title: 'Chair · Commercial Litigation', bio: 'Yale Law, J.D. 2000. Fellow, American College of Trial Lawyers. Tried 38 cases to verdict.', img: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=600&h=750&fit=crop&q=85' },
+      ],
+    },
+    reviews: {
+      eyebrow: 'Client Reviews',
+      title: 'A Record Measured in Trust',
+      formTitle: 'Leave a Review',
+      formName: 'Your Name',
+      formRating: 'Rating',
+      formComment: 'Your Review',
+      formSubmit: 'Submit Review',
+      success: 'Thank you — your review has been published.',
+      initial: [
+        { name: 'Jonathan Pierce', role: 'CEO, Pierce Holdings', rating: 5, comment: 'Judiciary guided our company through a contested acquisition with unbelievable precision.', date: 'March 2024' },
+        { name: 'Dr. Amelia Hartwell', role: 'Private Client', rating: 5, comment: 'Discreet, prepared, and unfailingly humane. They treated my case with supreme importance.', date: 'January 2024' },
+      ]
+    },
+    booking: {
+      eyebrow: 'Book a Consultation',
+      title: 'Begin Your Confidential Case Review',
+      sub: 'A 45-minute confidential session with our senior attorneys.',
+      labelName: 'Full Name',
+      labelPhone: 'Phone Number',
+      labelEmail: 'Email Address',
+      labelType: 'Consultation Type',
+      labelDetails: 'Brief Details',
+      types: ['Corporate Law', 'Civil Litigation', 'Family Law', 'Real Estate', 'Intellectual Property', 'Other'],
+      submit: 'Request Consultation',
+      success: 'Your request has been received. Our intake team will contact you within 24 hours.',
+    },
+    footer: {
+      tagline: 'Counsel of distinction since 1984.',
+      copyright: '© 2024 Judiciary LLP. All rights reserved.',
+    }
+  },
+  ar: {
+    dir: 'rtl',
+    nav: { about: 'من نحن', services: 'مجالات الممارسة', caseStudies: 'دراسات الحالة', team: 'محامونا', reviews: 'التقييمات', contact: 'تواصل معنا' },
+    cta: { bookConsultation: 'احجز استشارة', bookFree: 'احجز استشارة مجانية', viewSuccess: 'نسبة نجاحنا' },
+    hero: {
+      eyebrow: 'مستشارون متميزون — تأسست 1984',
+      title1: 'نحمي حقوقك',
+      title2: 'بتميّز لا يُساوم.',
+      sub: 'خبراء قانونيون رائدون مكرّسون لتقديم العدالة والمشورة المؤسسية والدعم القانوني الشخصي عبر جميع المجالات.',
+      stats: [
+        { value: '+40', label: 'سنوات من الممارسة' },
+        { value: '2.4B$', label: 'استُردّت للعملاء' },
+        { value: '98%', label: 'نسبة نجاح القضايا' },
+      ],
+    },
+    about: {
+      eyebrow: 'عن المكتب',
+      title: 'إرثٌ من الدعوة المبدئية صقلته أربعة عقود.',
+      body1: 'تأسست جوديشيري عام 1984 على قناعة راسخة — وهي أن القانون الممارَس بصرامة ونزاهة يظلّ أوثق أداة لتحقيق العدالة.',
+      body2: 'ترافع محامونا أمام المحاكم العليا وهيئات التحكيم الدولية. نتولّى عددًا محددًا من القضايا الجوهرية لضمان أعلى مستويات الإعداد.',
+    },
+    practice: {
+      eyebrow: 'مجالات الممارسة',
+      title: 'مجالات تخصّصنا الرئيسية',
+      items: [
+        { title: 'قانون الشركات', desc: 'الاندماجات والاستحواذات والحوكمة وهيكلة المؤسسات والشركات الكبرى.' },
+        { title: 'التقاضي المدني', desc: 'النزاعات التجارية والإخلال بالعقود والإجراءات القضائية المركبة.' },
+        { title: 'قانون الأسرة', desc: 'مشورة سرية في القضايا الأسرية وحماية التركات والأصول.' },
+        { title: 'العقارات', desc: 'الاستحواذ والتطوير والإيجار والتقاضي في المحافظ التجارية والسكنية.' },
+        { title: 'الملكية الفكرية', desc: 'تسجيل براءات الاختراع والعلامات التجارية والدفاع عن دعاوى التعدي.' },
+        { title: 'الدفاع الجنائي', desc: 'قضايا الجرائم المالية والتحقيقات المؤسسية والجنائية.' },
+      ],
+    },
+    cases: {
+      eyebrow: 'دراسات حالة مختارة',
+      title: 'سجل حافل بالإنجازات',
+      outcomeLabel: 'النتيجة',
+      items: [
+        { cat: 'اندماج شركات', title: 'موافقة اندماج عابرة للحدود', summary: 'حصلنا على موافقة غير مشروطة لصفقة تقنية بقيمة 5.2 مليار دولار بعد تحقيق دام 14 شهرًا.', outcome: 'تم إقرار الاندماج بـ 5.2B$', year: '2023' },
+        { cat: 'الملكية الفكرية', title: 'الدفاع عن براءة اختراع رئيسية', summary: 'نجحنا في الدفاع عن شركة تكنولوجيا حيوية والحفاظ على حقوق البراءة كاملة.', outcome: 'تأكيد صحة البراءة', year: '2022' },
+        { cat: 'نزاع عقاري تجاري', title: 'تقاضي برج مانهاتن التجاري', summary: 'تمثيل صندوق عقاري في نزاع ملكية واسترداد 48 مليون دولار كتعويضات.', outcome: 'تحصيل 48M$', year: '2023' },
+      ],
+    },
+    team: {
+      eyebrow: 'محامونا',
+      title: 'خبراء بمؤهلات عالمية',
+      members: [
+        { name: 'ألكسندر ر. وايت مور', title: 'الشريك الإداري · محامي شركات', bio: 'خريج هارفارد 1996. خبرة 28 عاماً في اندماج الشركات والمقاضاة الدولية.', img: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&h=750&fit=crop&q=85' },
+        { name: 'صوفيا تشين', title: 'شريك · الملكية الفكرية', bio: 'خريجة ستانفورد 2005. محامية براءات اختراع مسجلة ومختصة في قضايا التكنولوجيا.', img: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&h=750&fit=crop&q=85' },
+        { name: 'ماركوس ت. بيلامي', title: 'رئيس قسم التقاضي التجاري', bio: 'خريج ييل 2000. قاد 38 قضية تجارية كبرى وحصل على أحكام لصالح موكليه.', img: 'https://images.unsplash.com/photo-1568602471122-7832951cc4c5?w=600&h=750&fit=crop&q=85' },
+      ],
+    },
+    reviews: {
+      eyebrow: 'تقييمات العملاء',
+      title: 'سجلٌّ يُقاس بالثقة',
+      formTitle: 'إضافة تقييم',
+      formName: 'الاسم',
+      formRating: 'التقييم',
+      formComment: 'الرأي / التقييم',
+      formSubmit: 'إرسال التقييم',
+      success: 'شكرًا لك — تم نشر تقييمك بنجاح.',
+      initial: [
+        { name: 'جوناثان بيرس', role: 'رئيس تنفيذى - Pierce Holdings', rating: 5, comment: 'قادنا مكتب Judiciary خلال عملية استحواذ معقدة بدقة مذهلة واحترافية عالية.', date: 'مارس 2024' },
+        { name: 'د. أميليا هارتويل', role: 'عميلة شخصية', rating: 5, comment: 'تعاملوا مع قضيتي الشخصية بجدية واهتمام بالغ. سرية تامة وأسلوب راقي.', date: 'يناير 2024' },
+      ]
+    },
+    booking: {
+      eyebrow: 'احجز استشارة',
+      title: 'ابدأ استشارتك القانونية',
+      sub: 'جلسة استشارية سرية لمدة 45 دقيقة مع كبار المحامين.',
+      labelName: 'الاسم الكامل',
+      labelPhone: 'رقم الهاتف',
+      labelEmail: 'البريد الإلكتروني',
+      labelType: 'نوع الاستشارة',
+      labelDetails: 'تفاصيل القضية / الاستفسار',
+      types: ['قانون الشركات', 'التقاضي المدني', 'قانون الأسرة', 'العقارات', 'الملكية الفكرية', 'أخرى'],
+      submit: 'طلب الاستشارة',
+      success: 'تم استلام طلبك بنجاح. سيتواصل معك فريق الاستقبال خلال 24 ساعة.',
+    },
+    footer: {
+      tagline: 'مستشارون متميزون منذ عام 1984.',
+      copyright: '© 2024 Judiciary LLP. جميع الحقوق محفوظة.',
+    }
+  }
+};
+
+function App() {
+  const [lang, setLang] = useState('ar');
+  const t = T[lang];
+
+  // Review Form state
+  const [reviewsList, setReviewsList] = useState(t.reviews.initial);
+  const [newReview, setNewReview] = useState({ name: '', rating: 5, comment: '' });
+  const [reviewSuccess, setReviewSuccess] = useState(false);
+
+  // Booking Form state
+  const [bookingSubmitted, setBookingSubmitted] = useState(false);
+
+  useEffect(() => {
+    document.documentElement.dir = t.dir;
+    document.documentElement.lang = lang;
+    setReviewsList(T[lang].reviews.initial);
+  }, [lang]);
+
+  const handleReviewSubmit = (e) => {
+    e.preventDefault();
+    if (!newReview.name || !newReview.comment) return;
+    setReviewsList([{ ...newReview, role: lang === 'ar' ? 'عميل موثق' : 'Verified Client', date: lang === 'ar' ? 'الآن' : 'Just now' }, ...reviewsList]);
+    setNewReview({ name: '', rating: 5, comment: '' });
+    setReviewSuccess(true);
+    setTimeout(() => setReviewSuccess(false), 4000);
+  };
+
+  const handleBookingSubmit = (e) => {
+    e.preventDefault();
+    setBookingSubmitted(true);
+    setTimeout(() => setBookingSubmitted(false), 5000);
+  };
+
+  return (
+    <div className="min-h-screen bg-cream-100 text-navy-950">
+      {/* Navigation */}
+      <nav className="fixed top-0 inset-x-0 z-50 bg-navy-950/95 backdrop-blur text-cream-50 border-b border-gold-500/20 px-6 py-4">
+        <div className="max-w-7xl mx-auto flex justify-between items-center">
+          <a href="#" className="text-2xl font-serif font-bold text-gold-500 tracking-wider">JUDICIARY</a>
+          
+          <div className="hidden md:flex items-center space-x-8 space-x-reverse text-sm">
+            <a href="#about" className="hover:text-gold-400 transition">{t.nav.about}</a>
+            <a href="#services" className="hover:text-gold-400 transition">{t.nav.services}</a>
+            <a href="#cases" className="hover:text-gold-400 transition">{t.nav.caseStudies}</a>
+            <a href="#team" className="hover:text-gold-400 transition">{t.nav.team}</a>
+            <a href="#reviews" className="hover:text-gold-400 transition">{t.nav.reviews}</a>
+          </div>
+
+          <div className="flex items-center space-x-4 space-x-reverse">
+            <button 
+              onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}
+              className="px-3 py-1 rounded border border-gold-500/40 text-gold-400 text-xs hover:bg-gold-500/10 transition"
+            >
+              {lang === 'en' ? 'العربية' : 'English'}
+            </button>
+            <a href="#booking" className="hidden sm:inline-block px-4 py-2 bg-gold-500 text-navy-950 font-medium text-xs rounded hover:bg-gold-400 transition">
+              {t.cta.bookConsultation}
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      {/* Hero Section */}
+      <section className="pt-32 pb-20 px-6 bg-navy-950 text-cream-50 min-h-[85vh] flex items-center relative overflow-hidden">
+        <div className="max-w-5xl mx-auto text-center z-10">
+          <span className="text-gold-500 text-xs tracking-widest uppercase font-semibold mb-4 block">{t.hero.eyebrow}</span>
+          <h1 className="text-4xl md:text-6xl font-serif font-semibold leading-tight mb-6">
+            {t.hero.title1} <br/><span className="text-gold-400">{t.hero.title2}</span>
+          </h1>
+          <p className="text-cream-200/80 max-w-2xl mx-auto text-base md:text-lg mb-8 leading-relaxed">
+            {t.hero.sub}
+          </p>
+          <div className="flex justify-center gap-4">
+            <a href="#booking" className="px-6 py-3 bg-gold-500 text-navy-950 font-semibold text-sm rounded hover:bg-gold-400 transition">
+              {t.cta.bookFree}
+            </a>
+            <a href="#cases" className="px-6 py-3 border border-cream-50/20 text-cream-50 text-sm rounded hover:bg-cream-50/10 transition">
+              {t.cta.viewSuccess}
+            </a>
+          </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-3 gap-6 max-w-3xl mx-auto mt-16 pt-12 border-t border-cream-50/10">
+            {t.hero.stats.map((s, idx) => (
+              <div key={idx}>
+                <div className="text-2xl md:text-4xl font-serif text-gold-400 font-bold">{s.value}</div>
+                <div className="text-xs text-cream-200/60 mt-1">{s.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-20 px-6 max-w-5xl mx-auto">
+        <span className="text-gold-600 text-xs tracking-widest uppercase font-bold block mb-2">{t.about.eyebrow}</span>
+        <h2 className="text-3xl md:text-4xl font-serif text-navy-950 font-bold mb-6">{t.about.title}</h2>
+        <div className="grid md:grid-cols-2 gap-8 text-ink-700 leading-relaxed text-sm md:text-base">
+          <p>{t.about.body1}</p>
+          <p>{t.about.body2}</p>
+        </div>
+      </section>
+
+      {/* Practice Areas */}
+      <section id="services" className="py-20 px-6 bg-navy-900 text-cream-50">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <span className="text-gold-400 text-xs tracking-widest uppercase font-semibold block mb-2">{t.practice.eyebrow}</span>
+            <h2 className="text-3xl font-serif text-cream-50 font-bold">{t.practice.title}</h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-6">
+            {t.practice.items.map((item, i) => (
+              <div key={i} className="p-6 rounded bg-navy-800/50 border border-gold-500/10 hover:border-gold-500/40 transition">
+                <h3 className="text-xl font-serif text-gold-400 font-semibold mb-3">{item.title}</h3>
+                <p className="text-xs text-cream-200/70 leading-relaxed">{item.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Case Studies */}
+      <section id="cases" className="py-20 px-6 max-w-6xl mx-auto">
+        <div className="text-center mb-12">
+          <span className="text-gold-600 text-xs tracking-widest uppercase font-bold block mb-2">{t.cases.eyebrow}</span>
+          <h2 className="text-3xl font-serif text-navy-950 font-bold">{t.cases.title}</h2>
+        </div>
+        <div className="grid md:grid-cols-3 gap-6">
+          {t.cases.items.map((c, i) => (
+            <div key={i} className="bg-cream-50 p-6 rounded border border-cream-200 shadow-sm flex flex-col justify-between">
+              <div>
+                <span className="text-[10px] text-gold-600 font-bold uppercase tracking-wider block mb-2">{c.cat}</span>
+                <h3 className="text-lg font-serif font-bold text-navy-950 mb-2">{c.title}</h3>
+                <p className="text-xs text-ink-700 mb-4 leading-relaxed">{c.summary}</p>
+              </div>
+              <div className="pt-4 border-t border-cream-200 flex justify-between items-center text-xs font-semibold text-navy-900">
+                <span>{t.cases.outcomeLabel}: <strong className="text-gold-600">{c.outcome}</strong></span>
+                <span className="text-gray-400">{c.year}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Team Section */}
+      <section id="team" className="py-20 px-6 bg-navy-950 text-cream-50">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-12">
+            <span className="text-gold-400 text-xs tracking-widest uppercase font-semibold block mb-2">{t.team.eyebrow}</span>
+            <h2 className="text-3xl font-serif text-cream-50 font-bold">{t.team.title}</h2>
+          </div>
+          <div className="grid md:grid-cols-3 gap-8">
+            {t.team.members.map((m, i) => (
+              <div key={i} className="bg-navy-900 rounded overflow-hidden border border-gold-500/10">
+                <img src={m.img} alt={m.name} className="w-full h-64 object-cover" />
+                <div className="p-6">
+                  <h3 className="text-xl font-serif text-gold-400 font-bold mb-1">{m.name}</h3>
+                  <p className="text-xs text-cream-200/50 mb-3">{m.title}</p>
+                  <p className="text-xs text-cream-200/80 leading-relaxed">{m.bio}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Client Reviews */}
+      <section id="reviews" className="py-20 px-6 max-w-6xl mx-auto">
+        <div className="text-center mb-12">
+          <span className="text-gold-600 text-xs tracking-widest uppercase font-bold block mb-2">{t.reviews.eyebrow}</span>
+          <h2 className="text-3xl font-serif text-navy-950 font-bold">{t.reviews.title}</h2>
+        </div>
+
+        <div className="grid lg:grid-cols-3 gap-10">
+          {/* Reviews List */}
+          <div className="lg:col-span-2 space-y-4">
+            {reviewsList.map((rev, idx) => (
+              <div key={idx} className="bg-cream-50 p-6 rounded border border-cream-200 shadow-sm">
+                <div className="flex justify-between items-center mb-2">
+                  <h4 className="font-bold text-navy-950 text-sm">{rev.name}</h4>
+                  <span className="text-xs text-gold-500">{'★'.repeat(rev.rating)}</span>
+                </div>
+                <p className="text-xs text-ink-700 leading-relaxed mb-2">"{rev.comment}"</p>
+                <div className="text-[10px] text-gray-400">{rev.role} • {rev.date}</div>
+              </div>
+            ))}
+          </div>
+
+          {/* Add Review Form */}
+          <div className="bg-navy-950 text-cream-50 p-6 rounded shadow-md h-fit">
+            <h3 className="text-lg font-serif text-gold-400 font-bold mb-4">{t.reviews.formTitle}</h3>
+            {reviewSuccess && <div className="p-3 bg-green-800/40 text-green-300 text-xs rounded mb-4">{t.reviews.success}</div>}
+            <form onSubmit={handleReviewSubmit} className="space-y-4 text-xs">
+              <div>
+                <label className="block mb-1">{t.reviews.formName}</label>
+                <input 
+                  type="text" required 
+                  value={newReview.name} 
+                  onChange={(e) => setNewReview({...newReview, name: e.target.value})}
+                  className="w-full bg-navy-900 border border-gold-500/20 rounded p-2 text-cream-50 focus:outline-none focus:border-gold-500"
+                />
+              </div>
+              <div>
+                <label className="block mb-1">{t.reviews.formRating}</label>
+                <select 
+                  value={newReview.rating} 
+                  onChange={(e) => setNewReview({...newReview, rating: Number(e.target.value)})}
+                  className="w-full bg-navy-900 border border-gold-500/20 rounded p-2 text-cream-50 focus:outline-none focus:border-gold-500"
+                >
+                  {[5,4,3,2,1].map(n => <option key={n} value={n}>{n} Stars</option>)}
+                </select>
+              </div>
+              <div>
+                <label className="block mb-1">{t.reviews.formComment}</label>
+                <textarea 
+                  required rows="3"
+                  value={newReview.comment} 
+                  onChange={(e) => setNewReview({...newReview, comment: e.target.value})}
+                  className="w-full bg-navy-900 border border-gold-500/20 rounded p-2 text-cream-50 focus:outline-none focus:border-gold-500"
+                ></textarea>
+              </div>
+              <button type="submit" className="w-full py-2 bg-gold-500 text-navy-950 font-bold rounded hover:bg-gold-400 transition">
+                {t.reviews.formSubmit}
+              </button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      {/* Booking Consultation */}
+      <section id="booking" className="py-20 px-6 bg-navy-950 text-cream-50">
+        <div className="max-w-3xl mx-auto">
+          <div className="text-center mb-10">
+            <span className="text-gold-400 text-xs tracking-widest uppercase font-semibold block mb-2">{t.booking.eyebrow}</span>
+            <h2 className="text-3xl font-serif text-cream-50 font-bold mb-3">{t.booking.title}</h2>
+            <p className="text-xs text-cream-200/70">{t.booking.sub}</p>
+          </div>
+
+          {bookingSubmitted ? (
+            <div className="p-6 bg-gold-500/20 border border-gold-500 text-gold-300 text-center rounded">
+              {t.booking.success}
+            </div>
+          ) : (
+            <form onSubmit={handleBookingSubmit} className="space-y-6 text-sm">
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-xs text-cream-200/60 mb-1">{t.booking.labelName}</label>
+                  <input type="text" required className="booking-input" />
+                </div>
+                <div>
+                  <label className="block text-xs text-cream-200/60 mb-1">{t.booking.labelPhone}</label>
+                  <input type="tel" required className="booking-input" />
+                </div>
+              </div>
+
+              <div className="grid md:grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-xs text-cream-200/60 mb-1">{t.booking.labelEmail}</label>
+                  <input type="email" required className="booking-input" />
+                </div>
+                <div>
+                  <label className="block text-xs text-cream-200/60 mb-1">{t.booking.labelType}</label>
+                  <select required className="booking-input">
+                    {t.booking.types.map((type, idx) => <option key={idx} value={type}>{type}</option>)}
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs text-cream-200/60 mb-1">{t.booking.labelDetails}</label>
+                <textarea rows="3" className="booking-input"></textarea>
+              </div>
+
+              <button type="submit" className="w-full py-3 bg-gold-500 text-navy-950 font-bold rounded hover:bg-gold-400 transition">
+                {t.booking.submit}
+              </button>
+            </form>
+          )}
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-8 px-6 bg-navy-900 border-t border-gold-500/10 text-center text-xs text-cream-200/50">
+        <p className="mb-2">{t.footer.tagline}</p>
+        <p>{t.footer.copyright}</p>
+      </footer>
+    </div>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+</script>
+</body>
+</html>
